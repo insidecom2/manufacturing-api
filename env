@@ -1,0 +1,11 @@
+PORT=8080
+DATABASE_URL=postgres://postgres:password@postgres:5432/manufacturing?sslmode=disable
+MIGRATE_DATABASE_URL=postgres://postgres:password@postgres:5432/manufacturing?sslmode=disable
+WORKER=3
+WORKER_TIMEOUT=5
+
+ADMIN_USER=admin@admin.com
+ADMIN_PASSWORD=
+
+JWT_SECRET=
+HASH_SECRET=
