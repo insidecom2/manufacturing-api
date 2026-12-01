@@ -15,5 +15,6 @@ func RouteRegister(api *echo.Group, db *gorm.DB) {
 
 	orders := api.Group("/orders", middleware.JWTAuth())
 	orders.POST("", orderHandler.Create)
+	orders.GET("", orderHandler.List)
 	orders.GET("/:id", orderHandler.Get)
 }

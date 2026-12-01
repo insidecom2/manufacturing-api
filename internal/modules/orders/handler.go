@@ -46,6 +46,14 @@ func (h *OrderHandler) Get(c *echo.Context) error {
 	return c.JSON(http.StatusOK, response)
 }
 
+func (h *OrderHandler) List(c *echo.Context) error {
+	response, err := h.service.List()
+	if err != nil {
+		return h.handleError(c, err)
+	}
+	return c.JSON(http.StatusOK, response)
+}
+
 func (h *OrderHandler) handleError(c *echo.Context, err error) error {
 	switch {
 	case errors.Is(err, ErrProductNotFound), errors.Is(err, ErrOrderNotFound):

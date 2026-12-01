@@ -120,6 +120,19 @@ func (s *OrderService) Get(id string) (OrderResponse, error) {
 	return toOrderResponse(order), nil
 }
 
+func (s *OrderService) List() ([]OrderResponse, error) {
+	orders, err := s.repo.List()
+	if err != nil {
+		return nil, err
+	}
+
+	responses := make([]OrderResponse, 0, len(orders))
+	for _, order := range orders {
+		responses = append(responses, toOrderResponse(order))
+	}
+	return responses, nil
+}
+
 func roundQuantity(value float64) float64 {
 	return math.Round(value*100) / 100
 }

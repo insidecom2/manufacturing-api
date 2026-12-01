@@ -14,6 +14,7 @@ type OrderRepository interface {
 	ProductForOrder(id string) (model.Product, error)
 	Create(order *model.Order, steps []model.WorkflowStep) (model.Order, error)
 	Get(id string) (model.Order, error)
+	List() ([]model.Order, error)
 }
 
 func NewOrderRepo(db *gorm.DB) *OrderRepo {
@@ -67,4 +68,19 @@ func (r *OrderRepo) Get(id string) (model.Order, error) {
 		return model.Order{}, err
 	}
 	return order, nil
+}
+
+func (r *OrderRepo) List() ([]model.Order, error) {
+	orders := make([]model.Order, 0)
+	err := r.db.
+		Preload("WorkflowSteps", func(db *gorm.DB) *gorm.DB {
+			return db.Order("sequence_number ASC")
+		}).
+		Preload("WorkflowSteps.ProductWorkflow").
+		Order("created_at DESC").
+		Find(&orders).Error
+	if err != nil {
+		return nil, err
+	}
+	return orders, nil
 }
